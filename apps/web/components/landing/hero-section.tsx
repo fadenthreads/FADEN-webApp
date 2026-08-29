@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Button } from "@faden/ui";
 import { HeroFeatureBar } from "./hero-feature-bar";
 import { HeroStats } from "./hero-stats";
 import { fadeUp, fadeUpTransition, staggerContainer } from "@/lib/motion-presets";
@@ -14,6 +13,10 @@ interface HeroSectionProps {
   onExploreMaterials?: () => void;
 }
 
+type HeroOption =
+  | { id: string; label: string; onClick?: () => void; href?: never; primary?: boolean }
+  | { id: string; label: string; href: string; onClick?: never; primary?: boolean };
+
 export function HeroSection({
   onExploreBoutiques,
   onExploreClothing,
@@ -21,6 +24,19 @@ export function HeroSection({
 }: HeroSectionProps) {
   const t = useTranslations("Hero");
   const reducedMotion = useReducedMotion();
+
+  const heroOptions: HeroOption[] = [
+    { id: "boutiques", label: t("exploreBoutiques"), onClick: onExploreBoutiques, primary: true },
+    { id: "clothing", label: t("exploreClothing"), onClick: onExploreClothing },
+    { id: "materials", label: t("exploreMaterials"), onClick: onExploreMaterials },
+    { id: "styling", label: t("exploreStyling"), href: "/alterations" },
+    { id: "customize", label: t("customizeOutfit"), href: "/customize" },
+    { id: "register-boutique", label: t("registerBoutique"), href: "/signup?next=/register-boutique&role=boutique_owner" },
+    { id: "register-material", label: t("registerMaterialBusiness"), href: "/signup?next=/register-material-business" },
+  ];
+
+  const optionBoxClass =
+    "inline-flex min-w-[9.25rem] max-w-[11rem] flex-col rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold tracking-wide shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:min-w-[10rem] sm:text-sm";
 
   return (
     <>
@@ -66,26 +82,29 @@ export function HeroSection({
             <motion.div
               variants={fadeUp}
               transition={fadeUpTransition}
-              className="mt-6 grid grid-cols-1 gap-2 sm:mt-7 sm:grid-cols-2 lg:grid-cols-3"
+              className="mt-6 flex flex-wrap gap-2 sm:mt-7"
             >
-              <Button variant="luxury" size="lg" className="w-full" onClick={onExploreBoutiques}>
-                {t("exploreBoutiques")}
-              </Button>
-              <Button variant="luxury-outline" size="lg" className="w-full" onClick={onExploreClothing}>
-                {t("exploreClothing")}
-              </Button>
-              <Button variant="luxury-outline" size="lg" className="w-full" onClick={onExploreMaterials}>
-                {t("exploreMaterials")}
-              </Button>
-              <Button asChild variant="luxury-outline" size="lg" className="w-full">
-                <Link href="/customize">{t("customizeOutfit")}</Link>
-              </Button>
-              <Button asChild variant="luxury-outline" size="lg" className="w-full">
-                <Link href="/signup?next=/register-boutique&role=boutique_owner">{t("registerBoutique")}</Link>
-              </Button>
-              <Button asChild variant="luxury-outline" size="lg" className="w-full">
-                <Link href="/signup?next=/register-material-business">{t("registerMaterialBusiness")}</Link>
-              </Button>
+              {heroOptions.map((option) => {
+                const className = `${optionBoxClass} ${
+                  option.primary
+                    ? "border-navy bg-navy text-white hover:bg-navy-light"
+                    : "border-navy/15 bg-background-elevated text-navy hover:border-navy/30"
+                }`;
+
+                if (option.href) {
+                  return (
+                    <Link key={option.id} href={option.href} className={className}>
+                      {option.label}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <button key={option.id} type="button" onClick={option.onClick} className={className}>
+                    {option.label}
+                  </button>
+                );
+              })}
             </motion.div>
           </div>
 

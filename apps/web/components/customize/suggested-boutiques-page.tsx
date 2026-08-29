@@ -155,6 +155,17 @@ export function SuggestedBoutiquesPage() {
       return;
     }
 
+    const nextUrl =
+      submitMode === "multi"
+        ? "/customize/matches"
+        : `/customize/matches?selected=${encodeURIComponent(slugs[0] ?? "")}`;
+
+    if (!user) {
+      setPendingCustomizeSubmit(true);
+      router.push(`/login?next=${encodeURIComponent(nextUrl)}`);
+      return;
+    }
+
     setSubmitError(null);
     startTransition(async () => {
       const payload = {
@@ -474,7 +485,9 @@ export function SuggestedBoutiquesPage() {
           >
             {pending
               ? "Submitting…"
-              : submitMode === "multi"
+              : !user
+                ? "Sign in to place order"
+                : submitMode === "multi"
                 ? selectedSlugs.length
                   ? `Request quotes from ${selectedSlugs.length} boutique${selectedSlugs.length === 1 ? "" : "s"}`
                   : "Request quotes from boutiques"

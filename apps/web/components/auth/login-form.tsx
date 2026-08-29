@@ -7,7 +7,6 @@ import { Button } from "@faden/ui";
 import { PremiumCard } from "@/components/ui/premium-card";
 import { FormField, TextInput } from "@/components/ui/form-field";
 import { PasswordInput } from "@/components/ui/password-input";
-import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { formatAuthError } from "@/lib/auth-errors";
 import { authFetch, isBrowserSupabaseConfigured, navigateAfterAuth } from "@/lib/supabase/client";
 import { loginSchema } from "@faden/validators";
@@ -73,10 +72,6 @@ export function LoginForm({ next = "/", registered = false, authError = null }: 
       <p className="text-xs font-semibold tracking-[0.3em] text-gold">{t("welcomeBack")}</p>
       <h1 className="mt-2 font-display text-2xl font-semibold">{t("signIn")}</h1>
       <p className="mt-2 text-sm text-foreground-muted">{t("loginSubtitle")}</p>
-
-      <div className="mt-6">
-        <OAuthButtons next={next} />
-      </div>
 
       {registered && (
         <p className="mt-4 rounded-lg border border-gold/30 bg-gold/10 px-3 py-2 text-sm text-gold-light">

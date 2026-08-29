@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { CustomizeWizard } from "@/components/customize/customize-wizard";
-import { CustomizeAuthGate } from "@/components/customize/customize-auth-gate";
 
 export const metadata = {
   title: "Customize Your Outfit — FADEN",
@@ -17,14 +16,12 @@ export default function CustomizePage() {
             Design Your Dream Outfit
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-foreground-muted">
-            Category → inspiration → fabric → measurements → delivery → suggested boutiques →
-            quotation → production → delivery.
+            Walk through the full customization flow without signing in. When you are ready to place
+            your order, sign in or create a free account to submit your request.
           </p>
         </header>
         <Suspense fallback={<div className="text-center text-foreground-muted">Loading…</div>}>
-          <CustomizeAuthGate>
-            <CustomizeWizard />
-          </CustomizeAuthGate>
+          <CustomizeWizard />
         </Suspense>
       </div>
     </div>
