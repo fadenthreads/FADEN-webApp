@@ -84,11 +84,11 @@ export function FeaturedPreview({ audienceCategory = null }: FeaturedPreviewProp
         viewport={{ once: true, margin: "-40px" }}
         className="mx-auto max-w-container"
       >
-        <motion.div variants={fadeUp} transition={fadeUpTransition} className="text-center">
+        <motion.div variants={fadeUp} transition={fadeUpTransition} className="text-left">
           <h2 className="font-display text-3xl font-semibold text-navy md:text-4xl">
             {audienceLabel ? t("audienceBoutiques", { audience: audienceLabel }) : t("featuredBoutiques")}
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-foreground-muted md:text-lg">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-foreground-muted md:text-lg">
             {audienceLabel
               ? `Top-rated ${audienceLabel.toLowerCase()} boutiques within ${FEATURED_NEAR_DISTANCE_KM} km of ${customerLocation.label}.`
               : `Up to ${FEATURED_TOP_COUNT} highest-rated boutiques near ${customerLocation.label} (at least ${FEATURED_MIN_COUNT} when available).`}
@@ -102,23 +102,23 @@ export function FeaturedPreview({ audienceCategory = null }: FeaturedPreviewProp
 
         <motion.div variants={fadeUp} transition={fadeUpTransition}>
           {!loading && featuredBoutiques.length === 0 ? (
-            <p className="mt-8 text-center text-sm text-foreground-muted">
+            <p className="mt-8 text-left text-sm text-foreground-muted">
               {audienceLabel
                 ? `No top-rated ${audienceLabel.toLowerCase()} boutiques within ${FEATURED_NEAR_DISTANCE_KM} km of ${customerLocation.label} yet. Try All or another category.`
                 : `No top-rated boutiques within ${FEATURED_NEAR_DISTANCE_KM} km of ${customerLocation.label} yet. Try updating your location.`}
             </p>
           ) : (
-            <InfiniteBoutiqueThread boutiques={featuredBoutiques} />
+            <InfiniteBoutiqueThread boutiques={featuredBoutiques} alignLeft />
           )}
         </motion.div>
 
         <motion.div
           variants={fadeUp}
           transition={fadeUpTransition}
-          className="mt-6 flex flex-col items-center gap-3"
+          className="mt-6 flex flex-col items-start gap-3"
         >
           <CustomizeOutfitCta />
-          <p className="max-w-md text-center text-sm leading-relaxed text-foreground-muted">
+          <p className="max-w-md text-left text-sm leading-relaxed text-foreground-muted">
             Set your location on the map in the header to see accurate distances and nearest boutiques.
           </p>
         </motion.div>

@@ -15,6 +15,7 @@ import {
 import { formatPostedAt } from "@/lib/datetime/format";
 import { authFetch } from "@/lib/supabase/client";
 import { saveCustomizeDraft } from "@/lib/customize/draft-storage";
+import { useUser } from "@/hooks/use-user";
 import { formatDressSpecsForOrderNotes } from "@/lib/boutique/dress-specs";
 import { inferOutfitAudienceFromType } from "@/lib/boutique/audiences";
 import type { DressLengthDetails } from "@/data/boutique-profiles";
@@ -35,6 +36,7 @@ export function CustomizeWizard() {
   const searchParams = useSearchParams();
   const t = useTranslations("Customize");
   const tc = useTranslations("Common");
+  const { user } = useUser();
   const boutiqueParam = searchParams.get("boutique") ?? "";
   const referenceParam = searchParams.get("reference") ?? "";
   const outfitTypeParam = searchParams.get("outfitType") ?? "";
@@ -187,6 +189,13 @@ export function CustomizeWizard() {
 
   async function handleDirectSubmit() {
     setError(null);
+
+    if (!user) {
+      const next = `/customize${boutiqueParam ? `?boutique=${boutiqueParam}` : ""}`;
+      router.push(`/login?next=${encodeURIComponent(next)}`);
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -315,7 +324,7 @@ export function CustomizeWizard() {
             </Button>
           ) : hasBoutique ? (
             <Button type="button" variant="luxury" disabled={submitting} onClick={handleDirectSubmit}>
-              {submitting ? tc("submitting") : t("submitRequest")}
+              {submitting ? tc("submitting") : user ? t("submitRequest") : t("signInToPlaceOrder")}
             </Button>
           ) : (
             <Button type="button" variant="luxury" onClick={handleContinueToMatches}>

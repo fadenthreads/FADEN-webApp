@@ -6,11 +6,13 @@ import { BoutiqueCard } from "./boutique-card";
 
 interface InfiniteBoutiqueThreadProps {
   boutiques: BoutiqueData[];
+  /** Keep carousel scrolled to the start instead of centering the loop. */
+  alignLeft?: boolean;
 }
 
 const LOOP_REPEATS = 3;
 
-export function InfiniteBoutiqueThread({ boutiques }: InfiniteBoutiqueThreadProps) {
+export function InfiniteBoutiqueThread({ boutiques, alignLeft = false }: InfiniteBoutiqueThreadProps) {
   const cycle = useMemo(() => boutiques, [boutiques]);
   const loopItems = useMemo(
     () => (cycle.length >= 2 ? Array.from({ length: LOOP_REPEATS }, () => cycle).flat() : cycle),
@@ -39,11 +41,11 @@ export function InfiniteBoutiqueThread({ boutiques }: InfiniteBoutiqueThreadProp
     if (segmentWidth <= 0) return;
 
     isAdjustingRef.current = true;
-    el.scrollLeft = segmentWidth;
+    el.scrollLeft = alignLeft ? 0 : segmentWidth;
     requestAnimationFrame(() => {
       isAdjustingRef.current = false;
     });
-  }, [cycle, seamless, measureSegment]);
+  }, [cycle, seamless, measureSegment, alignLeft]);
 
   const handleScroll = useCallback(() => {
     const el = scrollRef.current;

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { SuggestedBoutiquesPage } from "@/components/customize/suggested-boutiques-page";
-import { CustomizeAuthGate } from "@/components/customize/customize-auth-gate";
 
 export const metadata = {
   title: "Suggested Boutiques — FADEN",
@@ -15,14 +14,12 @@ export default function CustomizeMatchesPage() {
           <p className="text-xs font-semibold tracking-[0.3em] text-gold">BOUTIQUE MATCHING</p>
           <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">Suggested Boutiques</h1>
           <p className="mx-auto mt-3 max-w-xl text-foreground-muted">
-            Boutiques matched by outfit type and your location. View profiles, choose one studio, or
-            request quotations from several and pick your favorite.
+            Browse matched boutiques without an account. Sign in when you are ready to submit your
+            order and receive quotations.
           </p>
         </header>
         <Suspense fallback={<div className="text-center text-foreground-muted">Loading…</div>}>
-          <CustomizeAuthGate>
-            <SuggestedBoutiquesPage />
-          </CustomizeAuthGate>
+          <SuggestedBoutiquesPage />
         </Suspense>
       </div>
     </div>
